@@ -66,7 +66,7 @@ Baseada no Makefile do projeto. Há duas principais abordagens de compilação:
 
 ```bash
 make
-make run FILE=\<nome_do_arquivo>
+make run FILE=<nome_do_arquivo>
 ```
 
 2. Caso o nome de nenhum arquivo seja escrito, na execução do programa aparecerá um menu listando os arquivos do banco de problemas e basta selecionar o arquivo pelo seu índice.
