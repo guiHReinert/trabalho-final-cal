@@ -4,7 +4,7 @@
 
 Baseada no Makefile do projeto. Há duas principais abordagens de compilação:
 
-1. Pode-se especificar o nome de um arquivo exclusivamente ATSP presente no banco de problemas, ou diretório "problemas".
+1. Pode-se especificar o nome de um arquivo exclusivamente ATSP presente no banco de problemas, ou diretório "problems".
 
 ```bash
 make
