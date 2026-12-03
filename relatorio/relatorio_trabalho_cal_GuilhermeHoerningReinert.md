@@ -58,14 +58,6 @@ O algoritmo foi adaptado para encaixar numa estrutura de projeto modularizada: u
 3. O grafo armazenará a matriz do problema ATSP por meio de uma matriz de custos com a diagonal desconsiderada para os cálculos;
 4. O algoritmo heurístico será aplicado por `void ant_colony(Grafo* grafo)`, com *output* próprio e tempo decorrido de implementação.
 
-### Dependências
-
-O projeto foi compilado e testado integralmente no sistema operacional Linux e na linguagem C. São elas
-
-1. GCC;
-2. GNU *Make*;
-3. *dirent.h* e bibliotecas padrão para C.
-
 ### Compilação
 
 Baseada no Makefile do projeto. Há duas principais abordagens de compilação:
@@ -84,15 +76,23 @@ make
 make run
 ```
 
+### Dependências
+
+O projeto foi compilado e testado integralmente no sistema operacional Linux e na linguagem C. São elas
+
+1. GCC;
+2. GNU *Make*;
+3. *dirent.h* e bibliotecas padrão para C.
+
 ## Testes Realizados e Resultados
 
-Foi utilizado o banco de problemas disponibilizado pela TSPLIB, com matrizes de custos assimétricas completas para testes de soluções do caixeiro viajante. Cada problema possui uma dimensão específica, ou uma quantidade de nós do grafo próprias, mas todos seguem o padrão de atribuir custos diferentes para cada aresta direcionada. Uma vez que o *parser* foi construído tendo como base a formatação expecífica deste banco, o texto de problemas de outras fontes ou o código precisariam ser adaptados para se comunicarem.
+Foi utilizado o banco de problemas disponibilizado pela TSPLIB, com matrizes de custos assimétricas completas para testes de soluções do caixeiro viajante. Cada problema possui uma dimensão específica, ou uma quantidade de nós do grafo próprias, mas todos seguem o padrão de atribuir custos diferentes para cada aresta direcionada. Uma vez que o *parser* foi construído tendo como base a formatação expecífica deste banco, o texto de problemas de outras fontes ou o código precisariam ser adaptados para poder se comunicar.
 
-Os arquivos presentes no banco variam a de dimensão entre 17 e 443 nós, em `br17.atsp` e `rbg443.atsp` respectivamente. `br17.atsp` é o único arquivo com execução inferior a 1 segundo, enquanto o imediatamente superior em dimensão `ft53.atsp` se limitou entre 4 s a 5 s. Estima-se que, considerada um conjunto semelhante de regras de formação das matrizes de cada arquivo, a sua dimensão seja um fator mais determinante para a complexidade de tempo e de espaço do que os custos das arestas.
+Os arquivos presentes no banco variam de dimensão entre 17 e 443 nós, emtre `br17.atsp` e `rbg443.atsp` respectivamente. `br17.atsp` é o único arquivo com tempo de execução inferior a 1 segundo, enquanto o arquivo imediatamente superior em dimensão `ft53.atsp` se limitou entre 4 s e 5 s. Estima-se que, considerada um conjunto semelhante de regras de formação das matrizes de cada arquivo, a sua dimensão seja um fator mais determinante para a complexidade de tempo e de espaço do que os custos das arestas.
 
 ## Conclusão
 
-O algoritmo de colônia de formigas é uma abordagem relativamente simples e eficiente de implementar para instâncias do caixeiro viajante. Uma vez que os problemas do banco utilizado pelo projeto possuem todos matrizes completas e geração de dados aparentemente aleatória mas não descontextualizada, estes representam também possibilidades pessimistas de problemas e será uma minoria dos casos que seguirá esta tendência.
+O algoritmo de colônia de formigas é uma abordagem relativamente simples e eficiente de implementar para instâncias do caixeiro viajante. Uma vez que os problemas do banco utilizado pelo projeto possuem todos matrizes completas e geração de dados aparentemente aleatória mas não descontextualizada, estes representam também possibilidades pessimistas de problemas e representam uma minoria dos casos que seguirá esta tendência.
 
 ## Referências
 
