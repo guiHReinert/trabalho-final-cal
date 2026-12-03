@@ -29,6 +29,7 @@
 \tableofcontents
 \newpage
 ```
+
 ## Introdução
 
 O problema do caixeiro viajante atualmente é de categoria $NP\text{-}Difícil$, portanto não se encontrou solução polinomial para ele. Busca-se para esta classe de problemas soluções heurísticas que, apesar de poderem ser demoradas ou custosas, são práticas ou pelo menos utilizáveis na maioria dos contextos. A colônia de formigas surge como uma abordagem neste estilo e de inspiração biológica, dada a organização das colônias na estratégia de formar caminhos e obter recursos. Se localiza entre um dos algoritmos mais eficientes para o problema, principalmente quando comparado a práticas mais simples como *brute force*.
@@ -88,11 +89,38 @@ O projeto foi compilado e testado integralmente no sistema operacional Linux e n
 
 Foi utilizado o banco de problemas disponibilizado pela TSPLIB, com matrizes de custos assimétricas completas para testes de soluções do caixeiro viajante. Cada problema possui uma dimensão específica, ou uma quantidade de nós do grafo próprias, mas todos seguem o padrão de atribuir custos diferentes para cada aresta direcionada. Uma vez que o *parser* foi construído tendo como base a formatação expecífica deste banco, o texto de problemas de outras fontes ou o código precisariam ser adaptados para poder se comunicar.
 
-Os arquivos presentes no banco variam de dimensão entre 17 e 443 nós, emtre `br17.atsp` e `rbg443.atsp` respectivamente. `br17.atsp` é o único arquivo com tempo de execução inferior a 1 segundo, enquanto o arquivo imediatamente superior em dimensão `ft53.atsp` se limitou entre 4 s e 5 s. Estima-se que, considerada um conjunto semelhante de regras de formação das matrizes de cada arquivo, a sua dimensão seja um fator mais determinante para a complexidade de tempo e de espaço do que os custos das arestas.
+Os arquivos presentes no banco variam de dimensão entre 17 e 443 nós, entre `br17.atsp` e `rbg443.atsp` respectivamente. A Figura 1 compara os custos obtidos por arquivo com os melhores custo encontrados por ATSPLIB.
 
 ## Conclusão
 
 O algoritmo de colônia de formigas é uma abordagem relativamente simples e eficiente de implementar para instâncias do caixeiro viajante. Uma vez que os problemas do banco utilizado pelo projeto possuem todos matrizes completas e geração de dados aparentemente aleatória mas não descontextualizada, estes representam também possibilidades pessimistas de problemas e representam uma minoria dos casos que seguirá esta tendência.
+
+<!--
+|Índice|Arquivo|Custo Calculado|Melhor Custo|Tempo Decorrido (s)|
+|---|---|---|---|---|
+|1 |br17.atsp|150|39|0.271|
+|2 |ft53.atsp|13370|6905|6,096|
+|3 |ft70.atsp|55720|38673|13,087|
+|4 |ftv170.atsp|778|2755|13,331|
+|5 |ftv33.atsp|2152|1286|0,207|
+|6 |ftv35.atsp|2395|1473|0,204|
+|7 |ftv38.atsp|2426|1530|0,291|
+|8 |ftv44.atsp|2600|1613|0,416|
+|9 |ftv47.atsp|4234|1776|0,490|
+|10|ftv55.atsp|3887|1608|0,734|
+|11|ftv64.atsp|4705|1839|1,101|
+|12|ftv70.atsp|4694|1950|1,379|
+|13|kro124p.atsp|202801|36230|3,399|
+|14|p43.atsp|6040|5620|0,385|
+|15|rbg323.atsp|6404|1326|77,584|
+|16|rbg358.atsp|7043|1163|104,196|
+|17|rbg403.atsp|7925|2465|145,154|
+|18|rbg443.atsp|8675|2720|193,086|
+|19|ry48p.atsp|5412|14422|0.490|
+-->
+
+![Comparação entre os custos obtidos e os melhores conhecidos.](comparacao_custos.png){width=75%}
+
 
 ## Referências
 

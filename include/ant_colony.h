@@ -7,7 +7,7 @@
 #include "common.h"
 #include "grafo.h"
 
-#define MAX_ITERACOES 10000
+#define MAX_ITERACOES 1000
 
 void ant_colony(Grafo* grafo);
 int ant_traverse(Grafo* grafo, int node, int* best, float** AntPhero, float** AntPhero2);
