@@ -41,11 +41,13 @@ Utilizou-se a variação do problema onde o grafo é direcionado assimétrico e,
 
 ## Solução Proposta
 
-No trabalho proposto foi decidido aplicar o algoritmo construtivo de colônia de formigas. O arquivo base do algortimo foi disponnibilizado pelo professor no Moodle pelo nome "Caixiero - Backtracking - AntColony", ou nome de arquico `caixeiro.c`. O arquivo é composto por uma série de funções responsáveis comunicadas entre si por variáveis globais de quandidade de nodos, grafo `GRAPH`, tamanho de linha ou coluna do grafo por `N`, matrizes de feromônios `AntPhero` e `AntPhero2`, lista de solução `solucao` e de melhores soluções para a colônia de formigas `best`.
+No trabalho proposto foi decidido aplicar o algoritmo construtivo de colônia de formigas. O arquivo base do algortimo foi disponnibilizado pelo professor no Moodle pelo nome "Caixeiro - Backtracking - AntColony", ou nome de arquico `caixeiro.c`. O arquivo é composto por uma série de funções comunicadas entre si por variáveis globais de quandidade de nodos `N`, grafo `GRAPH`, lista de nós `NODES`, matrizes de feromônios `AntPhero` e `AntPhero2`, lista de solução `solucao` e de melhores soluções para a colônia de formigas `best`.
 
 ### Adaptação do Algoritmo Original
 
-Originalmente `caixeiro.c` implementava a colônia de formigas especificamente para o caso de uma TSP (*Traveling Salesman Problem*) simétrica, com matrizes triangulares espelhadas entre si e diagonal arbitrária. A matriz `GRAPH` era carregada internamente por valores inteiros aleatórios e as demais variáveis globais dependiam do tamanho expresso por `N`, mas no algoritmo desenvolvido foi implementado no módulo `parser` a extração dos dados dos problemas coletados pelo módulo `database`. As demais variáveis foram disperçadas para as funçẽos que dependiam delas por chamadas entre estas funções.
+Originalmente `caixeiro.c` implementava a colônia de formigas especificamente para o caso de uma TSP (*Traveling Salesman Problem*) simétrica, com matrizes triangulares espelhadas entre si e diagonal arbitrária. A matriz `GRAPH` era carregada internamente por valores inteiros aleatórios e as demais variáveis globais dependiam do tamanho expresso por `N`, mas no algoritmo desenvolvido foi implementado no módulo `parser` a extração dos dados dos problemas coletados pelo módulo `database`. As demais variáveis foram disperçadas para as funções que dependiam delas por chamadas entre estas funções.
+
+Também foi corrigida toda a implementação da colônia de formigas para suportar grafos ATSP. Como em funções que, ao criar `AntPhero2` espelhava `AntPhero`, ou arestas de uma matriz triangular que ao mesmo tempo eram consideradas semelhantes as da outra matriz, por exemplo.
 
 ### Estrutura e Execução
 
